@@ -50,10 +50,10 @@ button{cursor:pointer}
   <nav class="tabs" role="group" aria-label="模式">
     <button id="tHome" title="首頁" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/></svg><span>首頁</span></button>
     <button id="tNotice" title="通知單產生器" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8.5 13h7M8.5 17h5"/></svg><span>通知單產生器</span></button>
-    <button id="tGrid" title="成果照片" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5.5-5 4 3.5 2.5-2 4 3.5"/></svg><span>成果照片</span></button>
     <button id="tMerge" title="個人卡" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l-2.2 6M8 3l2.2 6"/><circle cx="12" cy="15" r="5.5"/><path d="m12 12.4.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z"/></svg><span>個人卡</span></button>
-    <button id="tExam" title="文件排版" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="1.5"/><path d="M9 4V3h6v1M8.5 10l1.5 1.5L13 8.5M8.5 16h7"/></svg><span>文件排版</span></button>
     <button id="tDaily" title="日常卡" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V4h6v3"/><circle cx="9.5" cy="12.5" r="1.8"/><path d="M13.5 12h4M13.5 15h3M7 17c.6-1.4 1.5-2 2.5-2s1.9.6 2.5 2"/></svg><span>日常卡</span></button>
+    <button id="tGrid" title="成果照片" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5.5-5 4 3.5 2.5-2 4 3.5"/></svg><span>成果照片</span></button>
+    <button id="tExam" title="文件排版" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="1.5"/><path d="M9 4V3h6v1M8.5 10l1.5 1.5L13 8.5M8.5 16h7"/></svg><span>文件排版</span></button>
     <span class="tind" aria-hidden="true"></span>
   </nav>
   <div class="acts">
@@ -243,13 +243,6 @@ input[type=range]{width:100%;accent-color:var(--acc)}
         <div class="hc-go"><button data-go="notice">開始製作</button></div></div>
     </article>
     <article class="hc">
-      <div class="hc-art" style="background:#E6EEC9"><span class="tagp">照片排版</span>
-        <svg viewBox="0 0 150 130"><rect x="22" y="22" width="106" height="86" rx="12" fill="#fff"/><rect x="32" y="32" width="86" height="56" rx="7" fill="#ABD7FB"/><circle cx="98" cy="48" r="9" fill="#F98C53"/><path d="M32 80l22-20 18 16 14-10 32 22v0a7 7 0 0 1-7 0H39a7 7 0 0 1-7-7z" fill="#a9c27e"/><rect x="34" y="94" width="44" height="6" rx="3" fill="#f2ddd2"/><g transform="translate(108 92) rotate(12)"><rect width="30" height="26" rx="5" fill="#FCCEB4"/><circle cx="15" cy="13" r="6" fill="#fff"/></g></svg></div>
-      <div class="hc-b"><h3>成果卡</h3><p>一次匯入多張活動照片，自動排成 2～9 宮格，每張附標題、日期與圖說，做成果紀錄最快。</p>
-        <div class="feat"><span>批次匯入</span><span>宮格排版</span><span>圖說</span></div>
-        <div class="hc-go"><button data-go="grid">開始製作</button></div></div>
-    </article>
-    <article class="hc">
       <div class="hc-art" style="background:#FFF0D9"><span class="tagp">一人一張</span>
         <svg viewBox="0 0 150 130"><path d="M58 14h14l8 30H66zM92 14H78l-8 30h14z" fill="#ABD7FB"/><path d="M58 14h14l4 15-6 15H66z" fill="#8fc3ee"/><circle cx="75" cy="76" r="34" fill="#F98C53"/><circle cx="75" cy="76" r="25" fill="#FCCEB4"/><path d="m75 61 4.6 9.3 10.2 1.5-7.4 7.2 1.8 10.2-9.2-4.8-9.2 4.8 1.8-10.2-7.4-7.2 10.2-1.5z" fill="#fff"/><g transform="translate(104 92) rotate(10)"><rect width="34" height="26" rx="5" fill="#fff"/><rect x="6" y="6" width="22" height="4" rx="2" fill="#D2E0AA"/><rect x="6" y="14" width="16" height="4" rx="2" fill="#f2ddd2"/></g><g transform="translate(10 88) rotate(-10)"><rect width="34" height="26" rx="5" fill="#fff"/><rect x="6" y="6" width="22" height="4" rx="2" fill="#F98C53"/><rect x="6" y="14" width="16" height="4" rx="2" fill="#f2ddd2"/></g></svg></div>
       <div class="hc-b"><h3>個人卡</h3><p>依班級名單一人一張，點選每位學生的內容，批次印出提醒卡、通知單、表現卡和獎狀。</p>
@@ -257,18 +250,25 @@ input[type=range]{width:100%;accent-color:var(--acc)}
         <div class="hc-go"><button data-go="merge">開始製作</button></div></div>
     </article>
     <article class="hc">
-      <div class="hc-art" style="background:#DCEBFA"><span class="tagp">A4・B4・A3</span>
-        <svg viewBox="0 0 150 130"><g transform="rotate(-8 60 70)"><rect x="18" y="24" width="64" height="84" rx="9" fill="#fff"/><rect x="28" y="36" width="40" height="6" rx="3" fill="#ABD7FB"/><rect x="28" y="50" width="44" height="5" rx="2.5" fill="#e3edf6"/><rect x="28" y="61" width="36" height="5" rx="2.5" fill="#e3edf6"/><rect x="28" y="72" width="44" height="5" rx="2.5" fill="#e3edf6"/></g><g transform="rotate(8 96 70)"><rect x="70" y="22" width="64" height="84" rx="9" fill="#fff"/><rect x="80" y="34" width="40" height="6" rx="3" fill="#F98C53"/><rect x="80" y="48" width="44" height="5" rx="2.5" fill="#f2ddd2"/><rect x="80" y="59" width="36" height="5" rx="2.5" fill="#f2ddd2"/><circle cx="114" cy="86" r="10" fill="#D2E0AA"/><path d="M109 86l4 4 7-7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/></g></svg></div>
-      <div class="hc-b"><h3>排版卡</h3><p>上傳 Word、PDF 或照片，重排題號、字級行距，塞進指定頁數，也能兩頁併一張。</p>
-        <div class="feat"><span>裁白邊</span><span>併頁</span><span>文件抬頭</span></div>
-        <div class="hc-go"><button data-go="exam">開始製作</button></div></div>
-    </article>
-    <article class="hc">
       <div class="hc-art" style="background:#D6F0E8"><span class="tagp">7 種日常</span>
         <svg viewBox="0 0 150 130"><path d="M62 10h26l-6 22H68z" fill="#ABD7FB"/><rect x="30" y="28" width="90" height="66" rx="12" fill="#fff"/><rect x="30" y="28" width="90" height="16" rx="8" fill="#3FA28C"/><rect x="30" y="38" width="90" height="6" fill="#3FA28C"/><circle cx="54" cy="66" r="12" fill="#FCCEB4"/><rect x="74" y="58" width="36" height="7" rx="3.5" fill="#3a2a22" opacity=".75"/><rect x="74" y="70" width="24" height="5" rx="2.5" fill="#D2E0AA"/><g transform="translate(18 100)"><rect width="114" height="22" rx="6" fill="#fff"/><g fill="#D6F0E8"><rect x="6" y="5" width="18" height="12" rx="3"/><rect x="28" y="5" width="18" height="12" rx="3"/><rect x="50" y="5" width="18" height="12" rx="3" fill="#F98C53"/><rect x="72" y="5" width="18" height="12" rx="3"/><rect x="94" y="5" width="14" height="12" rx="3"/></g></g></svg></div>
       <div class="hc-b"><h3>日常卡</h3><p>貼上班級名單，一鍵印出桌上名牌、置物櫃名條、座位表、姓名貼紙、點名表、作業檢核表與打掃分配。</p>
         <div class="feat"><span>名牌</span><span>座位表</span><span>姓名貼</span><span>點名表</span></div>
         <div class="hc-go"><button data-go="daily">開始製作</button></div></div>
+    </article>
+    <article class="hc">
+      <div class="hc-art" style="background:#E6EEC9"><span class="tagp">照片排版</span>
+        <svg viewBox="0 0 150 130"><rect x="22" y="22" width="106" height="86" rx="12" fill="#fff"/><rect x="32" y="32" width="86" height="56" rx="7" fill="#ABD7FB"/><circle cx="98" cy="48" r="9" fill="#F98C53"/><path d="M32 80l22-20 18 16 14-10 32 22v0a7 7 0 0 1-7 0H39a7 7 0 0 1-7-7z" fill="#a9c27e"/><rect x="34" y="94" width="44" height="6" rx="3" fill="#f2ddd2"/><g transform="translate(108 92) rotate(12)"><rect width="30" height="26" rx="5" fill="#FCCEB4"/><circle cx="15" cy="13" r="6" fill="#fff"/></g></svg></div>
+      <div class="hc-b"><h3>成果卡</h3><p>一次匯入多張活動照片，自動排成 2～9 宮格，每張附標題、日期與圖說，做成果紀錄最快。</p>
+        <div class="feat"><span>批次匯入</span><span>宮格排版</span><span>圖說</span></div>
+        <div class="hc-go"><button data-go="grid">開始製作</button></div></div>
+    </article>
+    <article class="hc">
+      <div class="hc-art" style="background:#DCEBFA"><span class="tagp">A4・B4・A3</span>
+        <svg viewBox="0 0 150 130"><g transform="rotate(-8 60 70)"><rect x="18" y="24" width="64" height="84" rx="9" fill="#fff"/><rect x="28" y="36" width="40" height="6" rx="3" fill="#ABD7FB"/><rect x="28" y="50" width="44" height="5" rx="2.5" fill="#e3edf6"/><rect x="28" y="61" width="36" height="5" rx="2.5" fill="#e3edf6"/><rect x="28" y="72" width="44" height="5" rx="2.5" fill="#e3edf6"/></g><g transform="rotate(8 96 70)"><rect x="70" y="22" width="64" height="84" rx="9" fill="#fff"/><rect x="80" y="34" width="40" height="6" rx="3" fill="#F98C53"/><rect x="80" y="48" width="44" height="5" rx="2.5" fill="#f2ddd2"/><rect x="80" y="59" width="36" height="5" rx="2.5" fill="#f2ddd2"/><circle cx="114" cy="86" r="10" fill="#D2E0AA"/><path d="M109 86l4 4 7-7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/></g></svg></div>
+      <div class="hc-b"><h3>排版卡</h3><p>上傳 Word、PDF 或照片，重排題號、字級行距，塞進指定頁數，也能兩頁併一張。</p>
+        <div class="feat"><span>裁白邊</span><span>併頁</span><span>文件抬頭</span></div>
+        <div class="hc-go"><button data-go="exam">開始製作</button></div></div>
     </article>
   </div>
   <div class="cdots" id="cdots"></div>
@@ -500,9 +500,9 @@ body.mode-notice .hn{display:none!important}
 .ntc .bx{display:inline-block;width:.9em;height:.9em;border:1.2px solid #1f2330;vertical-align:-.1em;margin-inline-end:1.2mm}
 .ntc .ln{border-block-end:1px solid #9ca3af;block-size:1.7em}
 .exh{margin-bottom:3mm;border-bottom:1.5px solid #1f2330;padding-bottom:2mm}.exh .t1{text-align:center;font-weight:900;font-size:1.3em}
-.exh .t2{display:flex;flex-wrap:wrap;justify-content:center;gap:2mm 7mm;margin-top:2.5mm}.exh i{display:inline-block;border-bottom:1px solid #1f2330;height:1em;vertical-align:-2px}
+.exh .t2{display:flex;flex-wrap:wrap;justify-content:center;gap:2mm 7mm;margin-top:2.5mm}.exh .t2 span{white-space:nowrap}.exh .t2 i{position:static;display:inline-block;border-bottom:1px solid #1f2330;height:1em;vertical-align:-2px;line-height:normal;margin-left:1mm}
 .exdw{flex:1;min-height:0;display:flex;align-items:stretch;overflow:hidden}.exd{flex:none;color:#111;overflow:hidden;word-break:break-word;overflow-wrap:anywhere}.exd.sep{box-shadow:-4mm 0 0 -3.8mm #9aa0ad}
-.dq{white-space:pre-wrap}.dq img{max-width:100%;height:auto;vertical-align:middle}.dq.dc{text-align:center}.dq.dr{text-align:right}.dq.dsp{height:.9em}.dsec{font-weight:800;margin-top:1mm}.dl1{font-weight:800;margin-top:1mm}.dl2{font-weight:700}.dqn{min-width:0!important;text-align:left!important}
+.dq{white-space:pre-wrap}.dxb{display:block;max-width:100%;box-sizing:border-box;border:1px solid #333;padding:1.2mm 2.2mm;margin:1mm 0;white-space:pre-wrap}.dxb.nob{border:0;padding:0}.dxb>div{min-height:1em}.dq img{max-width:100%;height:auto;vertical-align:middle}.dq.dc{text-align:center}.dq.dr{text-align:right}.dq.dsp{height:.9em}.dsec{font-weight:800;margin-top:1mm}.dl1{font-weight:800;margin-top:1mm}.dl2{font-weight:700}.dqn{min-width:0!important;text-align:left!important}
 .dqq{display:flex;gap:.35em}.dqn{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums;min-width:1.6em;text-align:right}.dqq>div{flex:1;min-width:0}
 .extb{border-collapse:collapse;width:100%}.extb td{border:1px solid #333;padding:.2em .4em;vertical-align:top}
 .exc{background:#fff center no-repeat;min-height:0}.exc.sep{outline:1px dashed #b4b8c2;outline-offset:1mm}
@@ -961,7 +961,24 @@ const defaults=()=>({mode:'notice',v:2,daily:{type:'tent',cls:'三年甲班',nam
 let S=defaults();S.mode='home';
 try{const s=JSON.parse(localStorage.getItem('a4studio')||'null');if(s&&s.merge&&s.grid){S={...S,...s};if(!S.notice)S.notice=defaults().notice;if(S.sub==='A4 精準排版列印件')S.sub='班級點點印';if(!S.exam)S.exam=defaults().exam;if(!S.daily)S.daily=defaults().daily;if(!S.daily.icv){S.daily.icon='mix';S.daily.icv=1}if(!S.daily.rv){S.daily.color=0;S.daily.rv=1}if(!S.daily.style)S.daily.style='ocean';S.mode='home';S.v=2;S.grid.items=S.grid.items||[];if(!S.merge.b){S.merge.b=importData(S.merge.data,PRESETS.notice.fields);S.merge.data=toData(S.merge.b)}}}catch(e){}
 let zoom=0.85,manualZoom=false;
-const save=()=>{try{localStorage.setItem('a4studio',JSON.stringify(S))}catch(e){try{localStorage.setItem('a4studio',JSON.stringify({...S,grid:{...S.grid,items:[]},exam:{...S.exam,pages:[],doc:null}}))}catch(e2){}}};
+/* images live in IndexedDB so they can stay sharp; localStorage only keeps small placeholders */
+const IDB={p:null,open(){return this.p||(this.p=new Promise(ok=>{try{const r=indexedDB.open('ddp-img',1);r.onupgradeneeded=()=>r.result.createObjectStore('img');r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(null)}catch(e){ok(null)}}))},
+  async run(mode,fn){const db=await this.open();if(!db)return null;return new Promise(ok=>{try{const t=db.transaction('img',mode),st=t.objectStore('img');const r=fn(st);t.oncomplete=()=>ok(r&&'result' in r?r.result:true);t.onerror=t.onabort=()=>ok(null)}catch(e){ok(null)}})}};
+const imgKey=new Map();let imgSeq=Date.now()%1e6,idbOK=null,idbT=0,idbPend=new Map();
+const DURI=/data:image\/[a-z+.-]+;base64,[A-Za-z0-9+/=]+/g;
+const keyOf=d=>{let k=imgKey.get(d);if(!k){k='i'+(++imgSeq).toString(36)+'_'+d.length.toString(36);imgKey.set(d,k);idbPend.set(k,d)}return k};
+const packS=()=>JSON.stringify(S,(k,v)=>typeof v==='string'&&v.length>4000&&v.includes('data:image')?v.replace(DURI,d=>d.length>4000?'§§'+keyOf(d)+'§§':d):v);
+function flushIdb(){clearTimeout(idbT);idbT=setTimeout(async()=>{if(!idbPend.size)return;const items=[...idbPend];idbPend.clear();
+  const ok=await IDB.run('readwrite',st=>{items.forEach(([k,d])=>st.put(d,k))});if(!ok)items.forEach(([k,d])=>idbPend.set(k,d));
+  const live=new Set([...packS().matchAll(/§§(i[0-9a-z]+_[0-9a-z]+)§§/g)].map(m=>m[1]));const all=await IDB.run('readonly',st=>st.getAllKeys());
+  if(all)await IDB.run('readwrite',st=>{all.forEach(k=>{if(!live.has(k))st.delete(k)})})},800)}
+const save=()=>{if(idbOK===false){try{localStorage.setItem('a4studio',JSON.stringify(S))}catch(e){try{localStorage.setItem('a4studio',JSON.stringify({...S,grid:{...S.grid,items:[]},exam:{...S.exam,pages:[],doc:null}}))}catch(e2){}}return}
+  try{localStorage.setItem('a4studio',packS());flushIdb()}catch(e){}};
+async function restoreImgs(){const db=await IDB.open();idbOK=!!db;const raw=(()=>{try{return localStorage.getItem('a4studio')||''}catch(e){return ''}})(),keys=[...new Set([...raw.matchAll(/§§(i[0-9a-z]+_[0-9a-z]+)§§/g)].map(m=>m[1]))];
+  if(!keys.length)return;const got={};if(db)await IDB.run('readonly',st=>{keys.forEach(k=>{const r=st.get(k);r.onsuccess=()=>{if(r.result)got[k]=r.result}})});
+  const fix=o=>{if(Array.isArray(o)){for(let i=0;i<o.length;i++)o[i]=fix(o[i]);return o}if(o&&typeof o==='object'){for(const k in o)o[k]=fix(o[k]);return o}
+    if(typeof o==='string'&&o.includes('§§'))return o.replace(/§§(i[0-9a-z]+_[0-9a-z]+)§§/g,(m,k)=>{const d=got[k];if(d){imgKey.set(d,k);return d}return ''});return o};
+  fix(S);if(S.grid&&S.grid.items)S.grid.items=S.grid.items.filter(x=>x.src);if(S.exam&&S.exam.pages)S.exam.pages=S.exam.pages.filter(p=>p.src||p.orig);sync()}
 
 function toast(msg,ms=2600){const t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toast.h);if(ms)toast.h=setTimeout(()=>t.hidden=true,ms)}
 
@@ -1373,7 +1390,7 @@ async function processPage(p){
       const c2=document.createElement('canvas');c2.width=Math.round(W);c2.height=Math.round(H);c2.getContext('2d').drawImage(c,X,Y,W,H,0,0,c2.width,c2.height);c=c2}}
   if(E().bw){const cx=c.getContext('2d'),id=cx.getImageData(0,0,c.width,c.height),d=id.data;
     for(let i=0;i<d.length;i+=4){const g=.3*d[i]+.59*d[i+1]+.11*d[i+2];const v=Math.max(0,Math.min(255,(g-70)/(205-70)*255));d[i]=d[i+1]=d[i+2]=v}cx.putImageData(id,0,0)}
-  p.src=c.toDataURL('image/jpeg',.88);p.ar=c.width/c.height;
+  p.src=c.toDataURL('image/jpeg',.93);p.ar=c.width/c.height;
 }
 async function reprocessAll(){toast('正在重新處理頁面…',0);for(const p of E().pages)await processPage(p);renderExam();render();toast('處理完成')}
 async function pdfPages(file){
@@ -1383,9 +1400,9 @@ async function pdfPages(file){
   const lib=window.pdfjsLib;lib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
   const doc=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false}).promise,out=[];
   for(let i=1;i<=doc.numPages;i++){toast(`正在轉換 PDF：第 ${i} / ${doc.numPages} 頁`,0);
-    const pg=await doc.getPage(i),vp0=pg.getViewport({scale:1}),vp=pg.getViewport({scale:Math.min(3,2000/Math.max(vp0.width,vp0.height))});
+    const pg=await doc.getPage(i),vp0=pg.getViewport({scale:1}),vp=pg.getViewport({scale:Math.min(4,3300/Math.max(vp0.width,vp0.height))});
     const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
-    await pg.render({canvasContext:x,viewport:vp}).promise;out.push(c.toDataURL('image/jpeg',.9))}
+    await pg.render({canvasContext:x,viewport:vp}).promise;out.push(c.toDataURL('image/jpeg',.93))}
   return out;
 }
 async function addExamFiles(files){
@@ -1394,7 +1411,7 @@ async function addExamFiles(files){
     if(/\.docx$/i.test(f.name)){toast(`正在讀取 ${f.name}…`,0);const d=await readDocx(f);if(!d.blocks.length){toast('這份 Word 檔讀不到文字內容',5000);return}E().doc=d;E().dpages=null;if(S.orient!=='p'){S.orient='p';$('#oP').setAttribute('aria-pressed',true);$('#oL').setAttribute('aria-pressed',false)}manualZoom=false;renderExam();render();toast(`已讀入 Word 文件，共 ${d.blocks.filter(b=>b.q).length} 題`+(d.skipped?`；有 ${d.skipped} 個圖形或方程式無法顯示，請對照原稿`:''),d.skipped?7000:2500);return}
     else if(/\.doc$/i.test(f.name)){toast('舊版 .doc 讀不到，請在 Word 另存成 .docx 再上傳',6000);return}
     else if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){for(const src of await pdfPages(f)){const p={orig:src,rot:0};await processPage(p);E().pages.push(p);n++}}
-    else if(f.type.startsWith('image/')){toast(`正在處理 ${f.name}…`,0);const u=URL.createObjectURL(f);const src=await shrink(u,2200);URL.revokeObjectURL(u);if(src){const p={orig:src,rot:0};await processPage(p);E().pages.push(p);n++}}
+    else if(f.type.startsWith('image/')){toast(`正在處理 ${f.name}…`,0);const u=URL.createObjectURL(f);const src=await shrink(u,3300);URL.revokeObjectURL(u);if(src){const p={orig:src,rot:0};await processPage(p);E().pages.push(p);n++}}
   }catch(e){toast(`「${f.name}」無法讀取`+(/docx$/i.test(f.name)?'：請確認是 Word 的 .docx 檔':'')+(/pdf/i.test(f.name)?'：PDF 工具載入失敗，可改用手機拍照或截圖上傳':''),5000);return}}
   renderExam();render();toast(`已加入 ${n} 頁`);
 }
@@ -1417,11 +1434,23 @@ async function readDocx(file){
     [...num.getElementsByTagName('w:num')].forEach(x=>fmt[x.getAttribute('w:numId')]=abs[wv(x,'w:abstractNumId')]||{})}
   const stx=xml('word/styles.xml'),stNum={};if(stx)[...stx.getElementsByTagName('w:style')].forEach(st=>{const pp=kid(st,'w:pPr'),np=pp&&kid(pp,'w:numPr');if(np&&wv(np,'w:numId'))stNum[st.getAttribute('w:styleId')]=np});
   const img=rid=>{const t=rel[rid];if(!t)return '';const path='word/'+t.replace(/^\/?(word\/)?/,''),u=Z[path],ext=(t.split('.').pop()||'').toLowerCase(),mime={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',bmp:'image/bmp',webp:'image/webp',svg:'image/svg+xml'}[ext];if(!u||!mime){skipped++;return ''}return `data:${mime};base64,${b64u8(u)}`};
+  const inTb=el=>{for(let q=el.parentNode;q&&q.tagName;q=q.parentNode)if(q.tagName==='w:txbxContent')return true;return false};
+  const drawing=x=>{let out='';const ex=x.getElementsByTagName('wp:extent')[0],W0=ex?+ex.getAttribute('cx')/36000:0,H0=ex?+ex.getAttribute('cy')/36000:0;
+    const tbs=[...x.getElementsByTagName('w:txbxContent')].filter(t=>!inTb(t));
+    const blips=[...x.getElementsByTagName('a:blip'),...x.getElementsByTagName('v:imagedata')].filter(b=>!inTb(b));
+    blips.forEach(bl=>{const rid=bl.getAttribute('r:embed')||bl.getAttribute('r:id'),src=rid?img(rid):'';if(!src)return;
+      let w=W0||60,hh=H0||40;const pic=bl.parentNode&&bl.parentNode.parentNode,xe=pic&&pic.getElementsByTagName('a:ext')[0];if(xe&&blips.length>1){w=+xe.getAttribute('cx')/36000||w;hh=+xe.getAttribute('cy')/36000||hh}
+      out+=`<img src="${src}" style="width:${w.toFixed(1)}mm;aspect-ratio:${(w/hh).toFixed(4)}">`});
+    tbs.forEach(tb=>{let host=tb.parentNode;while(host&&!/^(wps:wsp|v:shape|v:rect|v:roundrect|v:oval)$/.test(host.tagName))host=host.parentNode;
+      let border=true;if(host){if(host.tagName.startsWith('v:'))border=host.getAttribute('stroked')!=='f'&&host.getAttribute('stroked')!=='false';else{const ln=host.getElementsByTagName('a:ln')[0];if(ln&&ln.getElementsByTagName('a:noFill').length)border=false;else if(!ln&&!host.getElementsByTagName('wps:style').length)border=false}}
+      const ps=[...tb.children].filter(p=>p.tagName==='w:p').map(p=>{const pr=kid(p,'w:pPr'),al=wv(pr,'w:jc');return `<div${al==='center'?' style="text-align:center"':al==='right'||al==='end'?' style="text-align:right"':''}>${runs(p)||'&nbsp;'}</div>`}).join('');
+      out+=`<span class="dxb${border?'':' nob'}"${W0?` style="width:${W0.toFixed(1)}mm"`:''}>${ps}</span>`});
+    if(!out)skipped++;return out};
   const runs=p=>{let h='';const walk=el=>{for(const c of el.children){const t=c.tagName;
       if(t==='w:r'){const pr=kid(c,'w:rPr'),on=k=>{const e=pr&&kid(pr,k);return e&&e.getAttribute('w:val')!=='0'&&e.getAttribute('w:val')!=='false'&&e.getAttribute('w:val')!=='none'},b=on('w:b'),u=on('w:u');let s='';
         for(const x of c.children){const n=x.tagName;if(n==='w:t')s+=esc(x.textContent);else if(n==='w:tab')s+='　　';else if(n==='w:br'||n==='w:cr')s+='<br>';
-          else if(n==='w:drawing'||n==='w:pict'){const bl=x.getElementsByTagName('a:blip')[0]||x.getElementsByTagName('v:imagedata')[0],rid=bl&&(bl.getAttribute('r:embed')||bl.getAttribute('r:id')),src=rid?img(rid):'';if(!rid)skipped++;
-            const ex=x.getElementsByTagName('wp:extent')[0],w=ex?+ex.getAttribute('cx')/36000:60,hh=ex?+ex.getAttribute('cy')/36000:40;if(src)s+=`<img src="${src}" style="width:${w.toFixed(1)}mm;aspect-ratio:${(w/hh).toFixed(4)}">`}}
+          else if(n==='w:drawing'||n==='w:pict')s+=drawing(x);
+          else if(n==='mc:AlternateContent'){const ch=kid(x,'mc:Choice')||kid(x,'mc:Fallback');if(ch)for(const y of ch.children)if(y.tagName==='w:drawing'||y.tagName==='w:pict')s+=drawing(y)}}
         if(s)h+=(b?'<b>':'')+(u?'<u>':'')+s+(u?'</u>':'')+(b?'</b>':'')}
       else if(t==='m:oMath'||t==='m:oMathPara')h+=esc([...c.getElementsByTagName('m:t')].map(x=>x.textContent).join(''));
       else if(t==='w:hyperlink'||t==='w:smartTag'||t==='w:ins'||t==='w:sdt'||t==='w:sdtContent'||t==='w:fldSimple')walk(c)}};walk(p);return h};
@@ -1440,7 +1469,7 @@ async function readDocx(file){
     if(b.auto==='A'||b.auto==='a'){cnt.A=(cnt.A||0)+1;b.h=`(${String.fromCharCode((b.auto==='A'?64:96)+((cnt.A-1)%26+1))}) `+b.h;return}cnt.A=0;
     if(b.auto==='sec'){b.lv=Math.min(2,1+(b.il||0));b.orig=''}
     else if(b.auto==='q'){b.lv=Math.min(4,3+(b.il||0));b.orig=''}
-    else for(const [lv,re] of PAT){const m=re.exec(b.h);if(!m)continue;if(lv===1&&plain.length>60)continue;
+    else for(const [lv,re] of PAT){const m=re.exec(b.h);if(!m)continue;if(lv===1&&plain.length>300)continue;
       b.lv=lv;b.orig=m[0].replace(/<[^>]+>/g,'').replace(/^[\s　]*([（(][\s　]*[)）])?/,'').trim();if(lv>=3&&m[2]&&/^[（(]/.test(m[2]))b.pre='（　）';b.h=m[1]+b.h.slice(m[0].length);break}
     if(b.lv===1)b.sec=1;if(b.lv>=3)b.q=1});
   while(blocks.length&&blocks[blocks.length-1].empty)blocks.pop();
@@ -1481,7 +1510,7 @@ function docPages0(head,o){const e=E(),[W,H]=dims(),cols=e.dcols||1,cg=8,cw=(W-2
     ${S.showNum?`<div class="pf">— 第 ${i+1} / ${total} 頁 —</div>`:''}</div>`)}
 function examPages(){
   const e=E(),[W,H]=dims(),cr=e.lay.split('x').map(Number),per=cr[0]*cr[1],groups=chunk(e.pages,per),total=groups.length;
-  const head=lastExHead=e.hdr==='none'?'':`<div class="exh" style="font-size:${({A4:12.5,B4:15,A3:17.5})[paper()]}px"><div class="t1">${esc([exv('school'),exv('term'),exv('grade')+exv('subj')+exv('title')].filter(Boolean).join('　'))}</div><div class="t2">${EX_F.filter(([k])=>e.fields.includes(k)).map(([k,l])=>`<span>${l}：<i style="width:${k==='name'||k==='sign'?28:k==='cls'?16:12}mm"></i></span>`).join('')}</div></div>`;
+  const head=lastExHead=e.hdr==='none'?'':`<div class="exh" style="font-size:${({A4:12.5,B4:15,A3:17.5})[paper()]}px"><div class="t1">${esc([exv('school'),exv('term'),exv('grade')+exv('subj')+exv('title')].filter(Boolean).join('　'))}</div><div class="t2">${EX_F.filter(([k])=>e.fields.includes(k)).map(([k,l])=>`<span>${l}：<i style="width:${k==='name'||k==='sign'?28:k==='cls'||k==='date'?22:12}mm"></i></span>`).join('')}</div></div>`;
   if(e.doc&&e.doc.blocks&&e.doc.blocks.length)return docPages(head);
   return groups.map((g,i)=>{
     const cells=g.length?g.map(p=>`<div class="exc ${e.sep&&per>1?'sep':''}" style="background-image:url('${p.src}');background-size:${e.fit}"></div>`).join('')+'<div></div>'.repeat(per-g.length)
@@ -2000,7 +2029,7 @@ $('#gPer').onchange=e=>{S.grid.per=e.target.value;render()};$('#gFit').onchange=
 $('#gLabels').onchange=e=>{S.grid.labels=e.target.checked;render()};
 
 /* photos */
-function shrink(src,max=1600){return new Promise(res=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.86))};im.onerror=()=>res(null);im.src=src})}
+function shrink(src,max=2800){return new Promise(res=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.93))};im.onerror=()=>res(null);im.src=src})}
 async function addFiles(files){
   const list=[...files].filter(f=>f.type.startsWith('image/'));if(!list.length)return;
   toast(`正在處理 ${list.length} 張照片…`,0);
@@ -2074,9 +2103,9 @@ $('#btnPdf').onclick=async()=>{
     const host=offscreen(),els=[...host.querySelectorAll('.page')],[W,H]=dims();
     const pdf=new window.jspdf.jsPDF({orientation:S.orient==='p'?'portrait':'landscape',unit:'mm',format:PAPER[paper()]});
     for(let i=0;i<els.length;i++){
-      const cv=await html2canvas(els[i],{scale:2.5,backgroundColor:'#ffffff',logging:false});
+      const cv=await html2canvas(els[i],{scale:3.2,backgroundColor:'#ffffff',logging:false,imageTimeout:0});
       if(i)pdf.addPage(PAPER[paper()],S.orient==='p'?'portrait':'landscape');
-      pdf.addImage(cv.toDataURL('image/jpeg',.93),'JPEG',0,0,W,H);
+      pdf.addImage(cv.toDataURL('image/jpeg',.95),'JPEG',0,0,W,H,undefined,'FAST');
       pbar.set(12+(i+1)/els.length*80);
     }
     host.remove();pbar.set(96,'存檔中…');
@@ -2130,7 +2159,7 @@ function rRun(text,cs){if(!text)return '';const b=parseInt(cs.fontWeight)>=600,u
 async function inlineRuns(node,dx,pre){let out='';
   for(const n of node.childNodes){
     if(n.nodeType===3){let t=n.textContent;if(!pre)t=t.replace(/[ \t\r\n]+/g,' ');out+=rRun(t,getComputedStyle(n.parentElement));continue}
-    if(n.nodeType!==1)continue;const cs=getComputedStyle(n);if(cs.display==='none'||n.classList.contains('pf'))continue;
+    if(n.nodeType!==1)continue;const cs=getComputedStyle(n);if(cs.display==='none'||n.classList.contains('pf')||n.dataset.skip)continue;
     if(n.tagName==='BR'){out+='<w:r><w:br/></w:r>';continue}
     if(n.tagName==='IMG'){try{const {u,ext}=await dataBytes(n.currentSrc||n.src),rid=dx.addMedia(u,ext);out+=dx.imgRun(rid,EMU(n.offsetWidth),EMU(n.offsetHeight))}catch(e){}continue}
     if(n.classList.contains('bx')){out+=rRun('☐',cs);continue}
@@ -2143,11 +2172,14 @@ function pProps(cs,ind,nob){const fs=parseFloat(cs.fontSize)||14,lh=parseFloat(c
   return {ind,jc:ta==='center'?'center':ta==='right'||ta==='end'?'right':ta==='justify'?'both':'',after:TW(parseFloat(cs.marginBottom)||0)+TW(parseFloat(cs.paddingBottom)||0),before:TW(parseFloat(cs.marginTop)||0),
     line:lh?TW(lh):0,bdr:!nob&&(bb||bt)?`<w:pBdr>${bt?`<w:top ${bl(bt,cs.borderTopStyle)}/>`:''}${bb?`<w:bottom ${bl(bb,cs.borderBottomStyle)}/>`:''}</w:pBdr>`:''}}
 async function convBlock(el,dx,base,out){const cs=getComputedStyle(el);if(cs.display==='none'||el.classList.contains('pf'))return;
+  if(el.classList.contains('dxb')){out.push(await boxXML(el,dx,base));return}
   if(el.tagName==='TABLE'){out.push(await tableXML(el,dx));return}
   const ml=parseFloat(cs.marginLeft)||0,pl=/^T[DH]$/.test(el.tagName)?0:parseFloat(cs.paddingLeft)||0,ind=base+ml+pl,p=pProps(cs,TW(ind),/^T[DH]$/.test(el.tagName));
   const pre=/pre/.test(cs.whiteSpace),flexRow=/flex/.test(cs.display)&&!/column/.test(cs.flexDirection);
   if(el.classList.contains('dqq')){const num=el.querySelector('.dqn'),body=el.children[1],w=num?num.offsetWidth+6:0;p.ind=TW(ind+w);p.hang=TW(w);
-    out.push(pXML(p,(num?rRun(num.textContent,getComputedStyle(num)):'')+'<w:r><w:tab/></w:r>'+(body?await inlineRuns(body,dx,true):'')));return}
+    const boxes=body?[...body.querySelectorAll('.dxb')]:[];boxes.forEach(b=>b.dataset.skip='1');
+    out.push(pXML(p,(num?rRun(num.textContent,getComputedStyle(num)):'')+'<w:r><w:tab/></w:r>'+(body?await inlineRuns(body,dx,true):'')));
+    for(const b of boxes){delete b.dataset.skip;out.push(await boxXML(b,dx,ind+w))}return}
   if(flexRow){let runs='',first=true;for(const c of el.childNodes){if(c.nodeType===3&&!c.textContent.trim())continue;if(c.nodeType===1&&getComputedStyle(c).display==='none')continue;
       if(!first)runs+=rRun('　　',cs);first=false;runs+=c.nodeType===3?rRun(c.textContent.trim(),cs):(c.tagName==='IMG'||!c.textContent.trim()?await inlineRuns({childNodes:[c]},dx,pre):await inlineRuns(c,dx,pre))}
     out.push(pXML(p,runs));return}
@@ -2159,6 +2191,8 @@ async function convBlock(el,dx,base,out){const cs=getComputedStyle(el);if(cs.dis
     const inl=/^inline/.test(c2.display)||n.tagName==='BR'||n.tagName==='IMG';
     if(inl){runs+=await inlineRuns({childNodes:[n]},dx,pre)}else{flush();await convBlock(n,dx,ind,out);any=true}}
   flush();if(!any&&!el.children.length&&el.offsetHeight>6)out.push(pXML(p,''))}
+async function boxXML(el,dx,base){const o=[];for(const c of el.children)await convBlock(c,dx,0,o);const b=el.classList.contains('nob')?'w:val="nil"':'w:val="single" w:sz="6" w:space="0" w:color="333333"';
+  return `<w:tbl><w:tblPr><w:tblW w:w="${TW(el.offsetWidth)}" w:type="dxa"/><w:tblInd w:w="${TW(base)}" w:type="dxa"/><w:tblBorders><w:top ${b}/><w:left ${b}/><w:bottom ${b}/><w:right ${b}/></w:tblBorders><w:tblCellMar><w:left w:w="100" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tr><w:tc>${o.join('')||'<w:p/>'}</w:tc></w:tr></w:tbl><w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="60" w:lineRule="exact"/></w:pPr></w:p>`}
 async function tableXML(t,dx){let rows='';for(const tr of t.querySelectorAll('tr')){let cells='';
     for(const td of tr.children){const o=[];await convBlock(td,dx,0,o);const sp=td.colSpan>1?`<w:gridSpan w:val="${td.colSpan}"/>`:'';cells+=`<w:tc><w:tcPr>${sp}</w:tcPr>${o.join('')||'<w:p/>'}</w:tc>`}
     rows+=`<w:tr>${cells}</w:tr>`}
@@ -2190,7 +2224,7 @@ async function exportDocx(){
       for(let i=0;i<pages.length;i++){const o=[];for(const c of pages[i].children)await convBlock(c,dx,0,o);body+=o.join('')+(i<pages.length-1?'<w:p><w:r><w:br w:type="page"/></w:r></w:p>':'')}
       host.remove();body+=sect(W,H,m,'');
     }else{await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');const host=offscreen(),els=[...host.querySelectorAll('.page')];
-      for(let i=0;i<els.length;i++){toast(`正在產生 Word 檔：第 ${i+1} / ${els.length} 頁`,0);const cv=await html2canvas(els[i],{scale:2.2,backgroundColor:'#ffffff',logging:false});
+      for(let i=0;i<els.length;i++){toast(`正在產生 Word 檔：第 ${i+1} / ${els.length} 頁`,0);const cv=await html2canvas(els[i],{scale:3,backgroundColor:'#ffffff',logging:false,imageTimeout:0});
         const u=new Uint8Array(await (await fetch(cv.toDataURL('image/jpeg',.92))).arrayBuffer()),rid=dx.addMedia(u,'jpg'),h=H-1.5,w=W*h/H;
         body+=`<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/><w:jc w:val="center"/></w:pPr>${dx.imgRun(rid,Math.round(w*36000),Math.round(h*36000))}</w:p>`}
       host.remove();body+=sect(W,H,0,'');}
@@ -2198,7 +2232,7 @@ async function exportDocx(){
     if(r===true)toast(editable?'已下載 Word 檔，文字可以直接修改':'已下載 Word 檔（這個版面以整頁圖片放入，文字不能直接修改）',5000);
   }catch(err){console.error(err);toast('Word 檔產生失敗，請改用 PDF 或列印檔')}}
 $('#btnDocx').onclick=exportDocx;
-baseLabel();sync();
+baseLabel();sync();restoreImgs();
 /* ---------- daily energy card (100 cards = 10 scenes x 10 palettes) ---------- */
 const EC_Q=`慢慢來，你已經做得很好了。|你今天的耐心，會是孩子明天的勇氣。|不必完美，真心就很有力量。|你說過的一句鼓勵，有人記了一輩子。|先照顧好自己，才有光分給別人。|教室裡最好的教具，是你的笑容。|今天只要比昨天多一點點就好。|種子不會馬上發芽，但你澆的水都算數。|累了就休息，休息也是備課的一部分。|你看見的每個小進步，都是你帶來的。|孩子不會記得每一課，但會記得你的溫柔。|你不是一個人，整個辦公室都在同一條船上。|今天也謝謝你，願意走進教室。|改不完的作業明天還在，你的健康要先顧。|你的堅持，正在悄悄改變某個孩子。|允許自己偶爾說「今天就到這裡」。|一堂課只要有一個孩子眼睛發亮，就值得了。|深呼吸，再難的一節課也只有四十分鐘。|你給的等待，是孩子最需要的禮物。|把今天的小確幸，收進口袋帶回家。|沒有白走的路，也沒有白教的課。|你的聲音，是某個孩子一天裡最安心的聲音。|做不到的交給時間，做得到的交給今天。|願你今天被一句「老師好」溫暖到。|孩子的吵鬧，是他們還相信你的證明。|你比你想的，更被需要。|進度可以慢，但愛不要趕。|今天的你，也是某個人的好榜樣。|把力氣留給重要的事，其他的隨它去。|難帶的一班，會成為你最難忘的一班。|每一次重新講解，都是一次溫柔。|你願意相信孩子，孩子就會開始相信自己。|喝口水、伸個懶腰，你也需要下課。|教學沒有標準答案，你的方式就很好。|被一張小卡片感動的那天，請記久一點。|今天不順利沒關係，明天是新的一堂課。|你的認真，孩子都看在眼裡。|再忙，也要為自己留一杯熱茶的時間。|你播下的善意，會在看不見的地方開花。|謝謝你把別人的孩子，當成自己的孩子疼。|不必和別人比，你有你的節奏。|一個微笑，就能讓教室亮起來。|你已經撐過很多個星期一了，這個也可以。|放過自己一次，世界不會因此停擺。|孩子的每一句「我懂了」，都有你的功勞。|今天，也給自己一朵小紅花。|你的溫柔有界線，這樣很好。|教育是慢的藝術，而你正在創作。|就算沒人說，你的付出也真實存在。|願你今天的課堂，有笑聲。|風雨會過去，你站得很穩。|你不需要回答所有問題，陪著找答案就夠了。|把「我應該」換成「我願意」，心會輕一點。|你今天的一個眼神，可能接住了一個孩子。|忙碌的日子裡，別忘了抬頭看看天空。|你做的每件小事，都在堆成孩子的未來。|今天辛苦了，這句話先說給你聽。|好老師也會累，只是累了還記得為什麼出發。|你值得一個準時下班的傍晚。|孩子長得慢，是因為根正在往下扎。|你的幽默感，是教室裡的陽光。|一步一步來，山也是這樣爬上去的。|謝謝你，在孩子跌倒時沒有轉身。|今天做得到的，就是最好的。|你給孩子的安全感，比分數更久。|偶爾迷路也沒關係，風景一樣美。|相信過程，你正在對的路上。|你的存在，就是一種教育。|把心放寬一點，教室就大一點。|每個早晨走進校門的你，都很勇敢。|別忘了，你也曾是某位老師的驕傲。|一句「沒關係，再試一次」，就是魔法。|願今天的麻煩，都是小小的。|你用心準備的課，孩子感覺得到。|休息不是偷懶，是為了走更遠。|今天的陽光，有一份是給你的。|孩子會忘記課本，卻會記得被你相信的感覺。|你很努力了，真的。|保持好奇，你和孩子一起長大。|小小的進步，值得大大的慶祝。|覺得撐不住的時候，其實你已經走了很遠。|你的肩膀可以放鬆一點，沒事的。|一個擁抱、一句謝謝，都是你應得的。|教書的日子很長，記得對自己好一點。|你點亮的不只是知識，還有希望。|今天也要好好吃飯，這是功課。|慢一點沒關係，孩子正用他的速度靠近。|你的包容，讓教室成為安全的地方。|把今天交給今天，明天自然有力氣。|你是孩子生命裡，很重要的大人。|再平凡的一天，也有閃亮的一刻。|你多問一句「還好嗎」，世界就溫柔一點。|不被理解的時候，請記得初衷懂你。|今天的你，已經足夠。|聯絡簿上的每個字，都是你的心意。|願你被學生的笑容治癒。|你撐起的那片天空，孩子正在下面長大。|辛苦是真的，值得也是真的。|謝謝你，選擇成為老師。|明天的事明天再說，今晚好好睡。`.split('|');
 const EC_P=['BDB2EC F3C6D8 FFE3BE FFE0A6 FFC562 C9B8EA A493D8 6A5BB0 6d5aa8','F6B8B0 FBD3BF FFE8C8 FFE3A8 F98C53 F3C9A8 E79A78 C46A4A a8563a','A8E0D0 D6F0D8 FFF3C8 FFF0B0 FFD060 B8E0B8 86C79A 4E9A78 3f7f66','9CCBF5 CFE6FA FFF1D6 FFF2C0 FFCB6B B7D6F2 86B4E6 4F82C4 3f6aa8','F2A9C4 F9CFDC FFEBD2 FFE6B8 FF9E7A F3BFD2 E08FB0 B85C8A 99466f','F7D08A FBE3B0 FFF4D6 FFF6CC F5A23C EFD29A DDAE62 B07E36 8a5f24','8FD3D8 C9E9E4 FDEBCB FFEFC0 FFB870 A9DAD8 6FB8BC 3C8890 2f6f77','C8B6F0 E3D2F6 FBE6F0 FFF0D8 FFD08A D4C4F0 B09ADF 7C64BE 6650a6','FFB3A0 FFD2B8 FFF0D0 FFE9B0 FF7E5F FFC6A8 F59A80 D2644E b04e3c','C6E48B E3F0B4 FFF6D2 FFF4C0 FFC24E CFE39A A5C96A 6E9A44 577d34'].map(s=>{const [t,m,l,g,u,a,b,c,k]=s.split(' ').map(x=>'#'+x);return {t,m,l,g,u,a,b,c,k}});
