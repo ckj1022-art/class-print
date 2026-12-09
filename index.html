@@ -504,7 +504,7 @@ body.mode-notice .hn{display:none!important}
 .exdw{flex:1;min-height:0;display:flex;align-items:stretch;overflow:hidden}.exd{flex:none;color:#111;overflow:hidden;word-break:break-word;overflow-wrap:anywhere}.exd.sep{box-shadow:-4mm 0 0 -3.8mm #9aa0ad}
 .dq{white-space:pre-wrap}.dxb{display:block;max-width:100%;box-sizing:border-box;border:1px solid #333;padding:1.2mm 2.2mm;margin:1mm 0;white-space:pre-wrap}.dxb.nob{border:0;padding:0}.dxb>div{min-height:1em}.dq img{max-width:100%;height:auto;vertical-align:middle}.dq.dc{text-align:center}.dq.dr{text-align:right}.dq.dsp{height:.9em}.dsec{font-weight:800;margin-top:1mm}.dl1{font-weight:800;margin-top:1mm}.dl2{font-weight:700}.dqn{min-width:0!important;text-align:left!important}
 .dqq{display:flex;gap:.35em}.dqn{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums;min-width:1.6em;text-align:right}.dqq>div{flex:1;min-width:0}
-.extb{border-collapse:collapse;width:100%}.extb td{border:1px solid #333;padding:.2em .4em;vertical-align:top}
+.extb{border-collapse:collapse;width:100%;white-space:normal;margin:.5mm 0}.extb td{border:1px solid #333;padding:.35em .5em;vertical-align:top;line-height:1.45;overflow-wrap:anywhere;word-break:break-word;min-width:1.4em}.extb.nob td{border-color:transparent}.extb td.gp{border:0;padding:0}.extb td>div{min-height:1em}.extb img{max-width:100%;height:auto}.extb .dxb{max-width:100%}.extb .extb{margin:.5mm 0}
 .exc{background:#fff center no-repeat;min-height:0}.exc.sep{outline:1px dashed #b4b8c2;outline-offset:1mm}
 .dgrid{display:grid;height:100%;min-height:0}
 .dtt{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px solid #1f2330;padding-bottom:2mm;margin-bottom:4mm}.dtt b{font-size:20px}.dtt span{font-size:13px;color:#4b5060}
@@ -1454,11 +1454,31 @@ async function readDocx(file){
         if(s)h+=(b?'<b>':'')+(u?'<u>':'')+s+(u?'</u>':'')+(b?'</b>':'')}
       else if(t==='m:oMath'||t==='m:oMathPara')h+=esc([...c.getElementsByTagName('m:t')].map(x=>x.textContent).join(''));
       else if(t==='w:hyperlink'||t==='w:smartTag'||t==='w:ins'||t==='w:sdt'||t==='w:sdtContent'||t==='w:fldSimple')walk(c)}};walk(p);return h};
+  const TWMM=56.693,cellBody=el=>{let h='';for(const x of el.children){if(x.tagName==='w:p'){const pr=kid(x,'w:pPr'),al=wv(pr,'w:jc'),r=runs(x);h+=`<div${al==='center'?' style="text-align:center"':al==='right'||al==='end'?' style="text-align:right"':''}>${r||'&nbsp;'}</div>`}
+      else if(x.tagName==='w:tbl')h+=tblHTML(x);else if(x.tagName==='w:sdt'||x.tagName==='w:sdtContent'||x.tagName==='w:customXml')h+=cellBody(x)}return h};
+  const tblHTML=tb=>{const pr=kid(tb,'w:tblPr'),grid=kid(tb,'w:tblGrid'),gw=grid?[...grid.children].filter(g=>g.tagName==='w:gridCol').map(g=>+g.getAttribute('w:w')||0):[];let tot=gw.reduce((a,b)=>a+b,0);
+    const tbb=pr&&kid(pr,'w:tblBorders');let nob=false;if(tbb){const vs=[...tbb.children].map(x=>x.getAttribute('w:val'));nob=vs.length>0&&vs.every(v=>v==='nil'||v==='none')}else nob=!(pr&&wv(pr,'w:tblStyle'));
+    const jc=pr&&wv(pr,'w:jc'),own={},rows=[];
+    [...tb.children].filter(r=>r.tagName==='w:tr').forEach(r=>{const tp=kid(r,'w:trPr'),he=tp&&kid(tp,'w:trHeight'),row={h:he?(+he.getAttribute('w:val')||0)/TWMM:0,head:!!(tp&&kid(tp,'w:tblHeader')),cells:[]};let col=+(tp&&wv(tp,'w:gridBefore')||0);
+      if(col)row.cells.push({pad:col});
+      const tcs=[];const grab=el=>{for(const x of el.children){if(x.tagName==='w:tc')tcs.push(x);else if(x.tagName==='w:sdt'||x.tagName==='w:sdtContent'||x.tagName==='w:customXml')grab(x)}};grab(r);
+      tcs.forEach(tc=>{const cp=kid(tc,'w:tcPr'),sp=+(cp&&wv(cp,'w:gridSpan')||1),vm=cp&&kid(cp,'w:vMerge');
+        if(vm&&vm.getAttribute('w:val')!=='restart'&&own[col]){own[col].rs++;col+=sp;return}
+        const sh=cp&&kid(cp,'w:shd'),fill=sh&&sh.getAttribute('w:fill'),va=cp&&wv(cp,'w:vAlign'),cw=cp&&kid(cp,'w:tcW');
+        const cell={col,sp,rs:1,va,fill:fill&&/^[0-9a-f]{6}$/i.test(fill)&&fill.toUpperCase()!=='FFFFFF'?fill:'',w:cw&&cw.getAttribute('w:type')==='dxa'?+cw.getAttribute('w:w'):0,h:cellBody(tc)};
+        row.cells.push(cell);own[col]=cell;col+=sp});rows.push(row)});
+    {const cw=[];rows.forEach(r=>r.cells.forEach(c=>{if(!c.pad&&c.sp===1&&c.w&&cw[c.col]==null)cw[c.col]=c.w}));const n=gw.length||cw.length;
+      if(n&&Array.from({length:n},(_,i)=>cw[i]).every(v=>v>0)){const t2=cw.reduce((x,y)=>x+y,0);if(!tot||Math.abs(t2-tot)/tot<.25||!gw.length){gw.length=0;cw.forEach(v=>gw.push(v))}}}
+    tot=gw.reduce((a,b)=>a+b,0);
+    const ncol=gw.length||Math.max(1,...rows.map(r=>r.cells.reduce((a,c)=>a+(c.pad||c.sp),0)));
+    const wmm=tot/TWMM,cg=tot?`<colgroup>${gw.map(w=>`<col style="width:${(w/tot*100).toFixed(2)}%">`).join('')}</colgroup>`:'';
+    const st=[tot?`width:min(100%,${wmm.toFixed(1)}mm)`:'',jc==='center'?'margin-left:auto;margin-right:auto':jc==='right'||jc==='end'?'margin-left:auto':''].filter(Boolean).join(';');
+    return `<table class="extb${nob?' nob':''}"${st?` style="${st}"`:''} data-cols="${ncol}">${cg}<tbody>`+rows.map(r=>`<tr${r.head?' data-h="1"':''}${r.h?` style="height:${r.h.toFixed(1)}mm"`:''}>`+r.cells.map(c=>c.pad?`<td class="gp" colspan="${c.pad}"></td>`:`<td${c.sp>1?` colspan="${c.sp}"`:''}${c.rs>1?` rowspan="${c.rs}"`:''}${c.va==='center'||c.va==='bottom'||c.fill?` style="${c.va==='center'?'vertical-align:middle;':c.va==='bottom'?'vertical-align:bottom;':''}${c.fill?'background:#'+c.fill:''}"`:''}>${c.h||'&nbsp;'}</td>`).join('')+'</tr>').join('')+'</tbody></table>'};
   const blocks=[],body=doc.getElementsByTagName('w:body')[0];
   const para=p=>{const pr=kid(p,'w:pPr'),np=(pr&&kid(pr,'w:numPr'))||stNum[wv(pr,'w:pStyle')],o={k:'p',h:runs(p)};const al=wv(pr,'w:jc');if(al==='center')o.al='c';else if(al==='right'||al==='end')o.al='r';
     if(np){const f=(fmt[wv(np,'w:numId')]||{})[wv(np,'w:ilvl')||'0']||'decimal';o.auto=/chinese|taiwanese|ideograph|japanese/i.test(f)?'sec':/^decimal/.test(f)?'q':/upperLetter/.test(f)?'A':/lowerLetter/.test(f)?'a':'';o.il=+(wv(np,'w:ilvl')||0)}return o};
   const each=el=>{for(const c of el.children){if(c.tagName==='w:p')blocks.push(para(c));
-    else if(c.tagName==='w:tbl')blocks.push({k:'t',h:'<table class="extb">'+[...c.children].filter(r=>r.tagName==='w:tr').map(r=>'<tr>'+[...r.children].filter(x=>x.tagName==='w:tc').map(tc=>{const tp=kid(tc,'w:tcPr'),sp=tp&&wv(tp,'w:gridSpan');return `<td${sp?` colspan="${sp}"`:''}>${[...tc.children].filter(x=>x.tagName==='w:p').map(runs).filter(Boolean).join('<br>')}</td>`}).join('')+'</tr>').join('')+'</table>'});
+    else if(c.tagName==='w:tbl')blocks.push({k:'t',h:tblHTML(c)});
     else if(c.tagName==='w:sdt'||c.tagName==='w:sdtContent')each(c)}};each(body);
   /* classify: section headings and questions; strip typed numbers so they can be restyled */
   const TAG='((?:<[bu]>)*)',SP='[\\s　]*',CN='[一二三四五六七八九十]+';
@@ -1500,9 +1520,24 @@ function docPages0(head,o){const e=E(),[W,H]=dims(),cols=e.dcols||1,cg=8,cw=(W-2
   const sty=`font-size:${fs}px;line-height:${lh};font-family:${ff}`,items=docBlocksHTML(o?o.gap:undefined);
   const m=document.createElement('div');m.style.cssText=`position:absolute;left:-9999px;top:0;visibility:hidden;width:${W-2*S.margin}mm`;
   m.innerHTML=`<div id="mH">${head}</div><div class="exd" style="${sty};width:${cw}mm">${items.join('')}</div>`;document.body.appendChild(m);
-  const hh=m.firstChild.offsetHeight/MM+(head?3:0),hs=[...m.lastChild.children].map(c=>{const cs=getComputedStyle(c);return (c.offsetHeight+parseFloat(cs.marginBottom))/MM});m.remove();
+  const hh=m.firstChild.offsetHeight/MM+(head?3:0),hs=[...m.lastChild.children].map(c=>{const cs=getComputedStyle(c);return (c.offsetHeight+parseFloat(cs.marginBottom))/MM});
+  const TB={};[...m.lastChild.children].forEach((c,i)=>{const t=c.querySelector(':scope>table.extb');if(!t||!t.tBodies[0])return;const trs=[...t.tBodies[0].rows];if(trs.length<2)return;
+    const br=trs.map(()=>true);trs.forEach((tr,k)=>[...tr.cells].forEach(td=>{for(let j=k;j<k+td.rowSpan-1&&j<br.length;j++)br[j]=false}));
+    const rh=trs.map(tr=>tr.getBoundingClientRect().height/MM),R=trs.map((tr,k)=>({html:tr.outerHTML,h:rh[k],brk:br[k],hd:tr.dataset.h==='1'}));
+    const cl=c.cloneNode(true),tb=cl.querySelector(':scope>table.extb').tBodies[0];tb.innerHTML='<!--ROWS-->';const [pre,post]=cl.outerHTML.split('<!--ROWS-->');
+    let nh=0;while(nh<R.length&&R[nh].hd)nh++;TB[i]={R,pre,post,extra:Math.max(0,hs[i]-rh.reduce((a,b)=>a+b,0)),nh}});m.remove();
   const avail=H-2*S.margin-(S.showNum?7:0),pages=[];let page=[[]],used=0,col=0;const lim=()=>avail-((e.hdr==='all'||(e.hdr==='first'&&pages.length===0))?hh:0);
-  items.forEach((it,i)=>{if(used+hs[i]>lim()+.5&&used>0){col++;used=0;if(col>=cols){pages.push(page);page=[[]];col=0}else page.push([])}
+  const brk=()=>{col++;used=0;if(col>=cols){pages.push(page);page=[[]];col=0}else page.push([])};
+  items.forEach((it,i)=>{const T=TB[i];
+    if(T&&used+hs[i]>lim()+.5){let rest=T.R.slice(),first=true;const hd=T.R.slice(0,T.nh);
+      while(rest.length){const lead=first?[]:hd,lh0=lead.reduce((a,r)=>a+r.h,0),room=lim()-used-T.extra-lh0;let acc=0,ok=0,accOk=0,k=0;
+        for(;k<rest.length;k++){acc+=rest[k].h;if(acc>room+.5)break;if(rest[k].brk||k===rest.length-1){ok=k+1;accOk=acc}}
+        const grp=st=>{let h=0,n=0;for(let j=st;j<rest.length;j++){h+=rest[j].h;n++;if(rest[j].brk)break}return [n,h]},full=lim()-(used?0:0);
+        if(ok&&ok<rest.length){const [gn,gh]=grp(ok);if(gh+T.extra>(used?lim()+used:lim())-.5||gh>lim()-T.extra){if(used>0&&ok<=Math.max(1,T.nh)){ok=0}else if(!used){ok+=gn;accOk+=gh}}}
+        if(!ok){if(used>0){brk();continue}let a2=0;for(k=0;k<rest.length;k++){a2+=rest[k].h;if(rest[k].brk||k===rest.length-1){ok=k+1;accOk=a2;break}}}
+        {let hg=accOk+lh0+T.extra,z=1;const av=lim()-used;if(hg>av+.5&&av>20)z=Math.max(.5,(av-1)/hg);const ch=T.pre+lead.concat(rest.slice(0,ok)).map(r=>r.html).join('')+T.post;page[col].push(z<1?`<div style="font-size:${z.toFixed(3)}em">${ch}</div>`:ch);used+=hg*z}rest=rest.slice(ok);first=false;if(rest.length)brk()}
+      return}
+    if(used+hs[i]>lim()+.5&&used>0)brk();
     if(used===0&&/dsp/.test(it))return;page[col].push(it);used+=hs[i]});
   pages.push(page);const total=pages.length;
   return pages.map((pg,i)=>`<div class="page" style="width:${W}mm;height:${H}mm;padding:${S.margin}mm">${(e.hdr==='all'||(e.hdr==='first'&&i===0))?head:''}
@@ -2173,7 +2208,7 @@ function pProps(cs,ind,nob){const fs=parseFloat(cs.fontSize)||14,lh=parseFloat(c
     line:lh?TW(lh):0,bdr:!nob&&(bb||bt)?`<w:pBdr>${bt?`<w:top ${bl(bt,cs.borderTopStyle)}/>`:''}${bb?`<w:bottom ${bl(bb,cs.borderBottomStyle)}/>`:''}</w:pBdr>`:''}}
 async function convBlock(el,dx,base,out){const cs=getComputedStyle(el);if(cs.display==='none'||el.classList.contains('pf'))return;
   if(el.classList.contains('dxb')){out.push(await boxXML(el,dx,base));return}
-  if(el.tagName==='TABLE'){out.push(await tableXML(el,dx));return}
+  if(el.tagName==='TABLE'){out.push(await tableXML(el,dx,base));return}
   const ml=parseFloat(cs.marginLeft)||0,pl=/^T[DH]$/.test(el.tagName)?0:parseFloat(cs.paddingLeft)||0,ind=base+ml+pl,p=pProps(cs,TW(ind),/^T[DH]$/.test(el.tagName));
   const pre=/pre/.test(cs.whiteSpace),flexRow=/flex/.test(cs.display)&&!/column/.test(cs.flexDirection);
   if(el.classList.contains('dqq')){const num=el.querySelector('.dqn'),body=el.children[1],w=num?num.offsetWidth+6:0;p.ind=TW(ind+w);p.hang=TW(w);
@@ -2193,11 +2228,18 @@ async function convBlock(el,dx,base,out){const cs=getComputedStyle(el);if(cs.dis
   flush();if(!any&&!el.children.length&&el.offsetHeight>6)out.push(pXML(p,''))}
 async function boxXML(el,dx,base){const o=[];for(const c of el.children)await convBlock(c,dx,0,o);const b=el.classList.contains('nob')?'w:val="nil"':'w:val="single" w:sz="6" w:space="0" w:color="333333"';
   return `<w:tbl><w:tblPr><w:tblW w:w="${TW(el.offsetWidth)}" w:type="dxa"/><w:tblInd w:w="${TW(base)}" w:type="dxa"/><w:tblBorders><w:top ${b}/><w:left ${b}/><w:bottom ${b}/><w:right ${b}/></w:tblBorders><w:tblCellMar><w:left w:w="100" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tr><w:tc>${o.join('')||'<w:p/>'}</w:tc></w:tr></w:tbl><w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="60" w:lineRule="exact"/></w:pPr></w:p>`}
-async function tableXML(t,dx){let rows='';for(const tr of t.querySelectorAll('tr')){let cells='';
-    for(const td of tr.children){const o=[];await convBlock(td,dx,0,o);const sp=td.colSpan>1?`<w:gridSpan w:val="${td.colSpan}"/>`:'';cells+=`<w:tc><w:tcPr>${sp}</w:tcPr>${o.join('')||'<w:p/>'}</w:tc>`}
-    rows+=`<w:tr>${cells}</w:tr>`}
-  const b='w:val="single" w:sz="6" w:space="0" w:color="333333"',bd=getComputedStyle(t.querySelector('td,th')||t).borderTopWidth!=='0px';
-  return `<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/>${bd?`<w:tblBorders><w:top ${b}/><w:left ${b}/><w:bottom ${b}/><w:right ${b}/><w:insideH ${b}/><w:insideV ${b}/></w:tblBorders>`:''}<w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr>${rows}</w:tbl><w:p/>`}
+async function tableXML(t,dx,base=0){const trs=[...t.rows].filter(r=>r.closest('table')===t),occ=[],TWp=px=>Math.round(px/MM*56.693);let rows='',ncol=0;
+  const cols=[...t.querySelectorAll(':scope>colgroup>col')].map(c=>c.getBoundingClientRect().width);
+  for(let ri=0;ri<trs.length;ri++){const tr=trs[ri];occ[ri]=occ[ri]||[];let ci=0,cells='';const pend=()=>{while(occ[ri][ci]){const o=occ[ri][ci];cells+=`<w:tc><w:tcPr>${o.sp>1?`<w:gridSpan w:val="${o.sp}"/>`:''}<w:vMerge/></w:tcPr><w:p/></w:tc>`;ci+=o.sp}};
+    for(const td of tr.cells){pend();const sp=td.colSpan||1,rs=td.rowSpan||1;if(td.classList.contains('gp')){ci+=sp;continue}
+      for(let k=1;k<rs&&ri+k<trs.length;k++){occ[ri+k]=occ[ri+k]||[];occ[ri+k][ci]={sp}}
+      const o=[];await convBlock(td,dx,0,o);const cs=getComputedStyle(td),m=cs.backgroundColor.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/),
+        fill=m&&(m[4]===undefined||+m[4]>0)?[m[1],m[2],m[3]].map(v=>(+v).toString(16).padStart(2,'0')).join('').toUpperCase():'',va=cs.verticalAlign==='middle'?'center':cs.verticalAlign==='bottom'?'bottom':'';
+      cells+=`<w:tc><w:tcPr><w:tcW w:w="${TWp(td.getBoundingClientRect().width)}" w:type="dxa"/>${sp>1?`<w:gridSpan w:val="${sp}"/>`:''}${rs>1?'<w:vMerge w:val="restart"/>':''}${fill&&fill!=='FFFFFF'?`<w:shd w:val="clear" w:color="auto" w:fill="${fill}"/>`:''}${va?`<w:vAlign w:val="${va}"/>`:''}</w:tcPr>${o.join('')||'<w:p/>'}</w:tc>`;ci+=sp}
+    pend();ncol=Math.max(ncol,ci);const h=parseFloat(tr.style.height);rows+=`<w:tr>${h||tr.dataset.h?`<w:trPr>${tr.dataset.h?'<w:tblHeader/>':''}${h?`<w:trHeight w:val="${Math.round(h*56.693)}" w:hRule="atLeast"/>`:''}</w:trPr>`:''}${cells}</w:tr>`}
+  const b='w:val="single" w:sz="6" w:space="0" w:color="333333"',bd=!t.classList.contains('nob')&&getComputedStyle(t.querySelector('td,th')||t).borderTopWidth!=='0px';
+  const grid=cols.length===ncol&&cols.every(w=>w>0)?cols.map(w=>`<w:gridCol w:w="${TWp(w)}"/>`).join(''):'';
+  return `<w:tbl><w:tblPr><w:tblW w:w="${TWp(t.getBoundingClientRect().width)}" w:type="dxa"/>${bd?`<w:tblBorders><w:top ${b}/><w:left ${b}/><w:bottom ${b}/><w:right ${b}/><w:insideH ${b}/><w:insideV ${b}/></w:tblBorders>`:''}${base>1?`<w:tblInd w:w="${TW(base)}" w:type="dxa"/>`:''}<w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr>${grid?`<w:tblGrid>${grid}</w:tblGrid>`:''}${rows}</w:tbl><w:p/>`}
 function sect(W,H,m,cols,extra=''){return `<w:sectPr>${extra}<w:pgSz w:w="${MMTW(W)}" w:h="${MMTW(H)}"${W>H?' w:orient="landscape"':''}/><w:pgMar w:top="${MMTW(m)}" w:right="${MMTW(m)}" w:bottom="${MMTW(m)}" w:left="${MMTW(m)}" w:header="0" w:footer="0" w:gutter="0"/>${cols||'<w:cols w:space="425"/>'}</w:sectPr>`}
 function docxPack(dx,body){const media=dx.media,exts=[...new Set(media.map(m=>m.name.split('.').pop()))];const W='http://schemas.openxmlformats.org/wordprocessingml/2006/main';
   return zipStore([{name:'[Content_Types].xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>${exts.map(e=>`<Default Extension="${e}" ContentType="image/${e==='jpg'?'jpeg':e}"/>`).join('')}<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>`},
